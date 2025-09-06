@@ -54,7 +54,11 @@ namespace MoonscraperEngine.Audio
                     if (errorCode != BASSError.BASS_ERROR_ALREADY)
                     {
                         UnityEngine.Debug.Log("Unable to initialise Bass.Net on default device. Will attempt to initialise with Direct Sound option enabled.");
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
                         success = Bass.BASS_Init(-1, 44100, BASSInit.BASS_DEVICE_DEFAULT | BASSInit.BASS_DEVICE_LATENCY | BASSInit.BASS_DEVICE_DSOUND, IntPtr.Zero);
+#else
+                        success = Bass.BASS_Init(-1, 44100, BASSInit.BASS_DEVICE_DEFAULT | BASSInit.BASS_DEVICE_LATENCY, IntPtr.Zero);
+#endif
 
                         if (!success)
                         {
@@ -62,6 +66,7 @@ namespace MoonscraperEngine.Audio
                             UnityEngine.Debug.LogError(errString);
                         }
                     }
+
                     else
                     {
                         UnityEngine.Debug.Log("Bass.Net already initialised on current device.");
